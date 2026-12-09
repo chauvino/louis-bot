@@ -1,0 +1,50 @@
+name: Dodo Bot (simulation Alpaca)
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"         # analyse complète toutes les 5 minutes, 24 h/24, 7 j/7
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "cycle, check ou resume"
+        required: true
+        default: "cycle"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dodo-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Choisir la commande
+        id: cmd
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "c=${{ github.event.inputs.command }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "c=cycle" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Lancer le bot
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python bot.py ${{ steps.cmd.outputs.c }}
+      - name: Enregistrer le journal dans le dépôt
+        run: |
+          git config user.name "dodo-bot"
+          git config user.email "dodo-bot@users.noreply.github.com"
+          git add journal
+          git diff --cached --quiet || git commit -m "Journal du bot ($(date -u +%F' '%H:%M))"
+          git pull --rebase --autostash && git push
