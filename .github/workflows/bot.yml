@@ -48,3 +48,4 @@ jobs:
           git add journal
           git diff --cached --quiet || git commit -m "Journal du bot ($(date -u +%F' '%H:%M))"
           git pull --rebase --autostash && git push
+
