@@ -1,0 +1,475 @@
+{
+ "updated": "2026-12-09 16:07 UTC",
+ "equity": 99992.69,
+ "cash": 64512.06,
+ "paused": false,
+ "positions": [
+  {
+   "symbol": "AAPL",
+   "qty": 2.0,
+   "market_value": 704.1402,
+   "avg_entry": 352.09,
+   "price": 352.0701,
+   "unrealized_plpc": -6e-05,
+   "is_crypto": false
+  },
+  {
+   "symbol": "ABBV",
+   "qty": 7.707582101,
+   "market_value": 2226.527779,
+   "avg_entry": 288.97,
+   "price": 288.875,
+   "unrealized_plpc": -0.00033,
+   "is_crypto": false
+  },
+  {
+   "symbol": "AMGN",
+   "qty": 4.611017949,
+   "market_value": 2226.568347,
+   "avg_entry": 483.03,
+   "price": 482.88,
+   "unrealized_plpc": -0.00031,
+   "is_crypto": false
+  },
+  {
+   "symbol": "BRK.B",
+   "qty": 1.0,
+   "market_value": 572.155,
+   "avg_entry": 572.21,
+   "price": 572.155,
+   "unrealized_plpc": -0.0001,
+   "is_crypto": false
+  },
+  {
+   "symbol": "COP",
+   "qty": 16.302591128,
+   "market_value": 2226.933948,
+   "avg_entry": 136.62,
+   "price": 136.6,
+   "unrealized_plpc": -0.00015,
+   "is_crypto": false
+  },
+  {
+   "symbol": "CSCO",
+   "qty": 18.754294375,
+   "market_value": 2226.884914,
+   "avg_entry": 118.76,
+   "price": 118.74,
+   "unrealized_plpc": -0.00017,
+   "is_crypto": false
+  },
+  {
+   "symbol": "CVX",
+   "qty": 6.0,
+   "market_value": 1278.36,
+   "avg_entry": 213.11,
+   "price": 213.06,
+   "unrealized_plpc": -0.00023,
+   "is_crypto": false
+  },
+  {
+   "symbol": "DIS",
+   "qty": 16.846380757,
+   "market_value": 2226.923072,
+   "avg_entry": 132.21,
+   "price": 132.19,
+   "unrealized_plpc": -0.00015,
+   "is_crypto": false
+  },
+  {
+   "symbol": "KO",
+   "qty": 18.0,
+   "market_value": 1721.25,
+   "avg_entry": 95.63,
+   "price": 95.625,
+   "unrealized_plpc": -5e-05,
+   "is_crypto": false
+  },
+  {
+   "symbol": "LLY",
+   "qty": 1.576419461,
+   "market_value": 2227.543755,
+   "avg_entry": 1412.86,
+   "price": 1413.04,
+   "unrealized_plpc": 0.00013,
+   "is_crypto": false
+  },
+  {
+   "symbol": "MA",
+   "qty": 3.277647785,
+   "market_value": 2226.448782,
+   "avg_entry": 679.53,
+   "price": 679.2825,
+   "unrealized_plpc": -0.00036,
+   "is_crypto": false
+  },
+  {
+   "symbol": "MRK",
+   "qty": 7.0,
+   "market_value": 1000.09,
+   "avg_entry": 142.9,
+   "price": 142.87,
+   "unrealized_plpc": -0.00021,
+   "is_crypto": false
+  },
+  {
+   "symbol": "MSFT",
+   "qty": 4.831366594,
+   "market_value": 2227.163373,
+   "avg_entry": 461.0,
+   "price": 460.98,
+   "unrealized_plpc": -4e-05,
+   "is_crypto": false
+  },
+  {
+   "symbol": "PG",
+   "qty": 8.0,
+   "market_value": 1410.48,
+   "avg_entry": 176.33,
+   "price": 176.31,
+   "unrealized_plpc": -0.00011,
+   "is_crypto": false
+  },
+  {
+   "symbol": "PLTR",
+   "qty": 6.0,
+   "market_value": 1126.38,
+   "avg_entry": 187.86,
+   "price": 187.73,
+   "unrealized_plpc": -0.00069,
+   "is_crypto": false
+  },
+  {
+   "symbol": "PYPL",
+   "qty": 19.0,
+   "market_value": 1093.26,
+   "avg_entry": 57.54,
+   "price": 57.54,
+   "unrealized_plpc": 0.0,
+   "is_crypto": false
+  },
+  {
+   "symbol": "SAP",
+   "qty": 7.0,
+   "market_value": 1471.75,
+   "avg_entry": 210.35,
+   "price": 210.25,
+   "unrealized_plpc": -0.00048,
+   "is_crypto": false
+  },
+  {
+   "symbol": "SHOP",
+   "qty": 1.0,
+   "market_value": 156.2,
+   "avg_entry": 156.21,
+   "price": 156.2,
+   "unrealized_plpc": -6e-05,
+   "is_crypto": false
+  },
+  {
+   "symbol": "SONY",
+   "qty": 36.0,
+   "market_value": 931.5,
+   "avg_entry": 25.88,
+   "price": 25.875,
+   "unrealized_plpc": -0.00019,
+   "is_crypto": false
+  },
+  {
+   "symbol": "TMO",
+   "qty": 3.183300698,
+   "market_value": 2226.432341,
+   "avg_entry": 699.67,
+   "price": 699.41,
+   "unrealized_plpc": -0.00037,
+   "is_crypto": false
+  },
+  {
+   "symbol": "USO",
+   "qty": 6.0,
+   "market_value": 827.0418,
+   "avg_entry": 137.85,
+   "price": 137.8403,
+   "unrealized_plpc": -7e-05,
+   "is_crypto": false
+  },
+  {
+   "symbol": "V",
+   "qty": 5.063105251,
+   "market_value": 2226.500534,
+   "avg_entry": 439.9,
+   "price": 439.75,
+   "unrealized_plpc": -0.00034,
+   "is_crypto": false
+  },
+  {
+   "symbol": "XLV",
+   "qty": 5.0,
+   "market_value": 920.1,
+   "avg_entry": 184.03,
+   "price": 184.02,
+   "unrealized_plpc": -5e-05,
+   "is_crypto": false
+  }
+ ],
+ "last_orders": [
+  {
+   "side": "buy",
+   "symbol": "TMO",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 1, score 21.9"
+  },
+  {
+   "side": "buy",
+   "symbol": "LLY",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 2, score 20.1"
+  },
+  {
+   "side": "buy",
+   "symbol": "AMGN",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 3, score 19.6"
+  },
+  {
+   "side": "buy",
+   "symbol": "V",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 4, score 19.3"
+  },
+  {
+   "side": "buy",
+   "symbol": "MA",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 5, score 18.5"
+  },
+  {
+   "side": "buy",
+   "symbol": "PLTR",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 6, score 18.0"
+  },
+  {
+   "side": "buy",
+   "symbol": "DIS",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 7, score 17.8"
+  },
+  {
+   "side": "buy",
+   "symbol": "SHOP",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 8, score 17.5"
+  },
+  {
+   "side": "buy",
+   "symbol": "ABBV",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 9, score 16.6"
+  },
+  {
+   "side": "buy",
+   "symbol": "AAPL",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 10, score 13.2"
+  },
+  {
+   "side": "buy",
+   "symbol": "SONY",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 11, score 13.1"
+  },
+  {
+   "side": "buy",
+   "symbol": "PG",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 12, score 12.4"
+  },
+  {
+   "side": "buy",
+   "symbol": "XLV",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 13, score 12.0"
+  },
+  {
+   "side": "buy",
+   "symbol": "SAP",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 14, score 11.9"
+  },
+  {
+   "side": "buy",
+   "symbol": "KO",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 15, score 11.5"
+  },
+  {
+   "side": "buy",
+   "symbol": "PYPL",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 16, score 11.5"
+  },
+  {
+   "side": "buy",
+   "symbol": "BRK.B",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 17, score 11.0"
+  },
+  {
+   "side": "buy",
+   "symbol": "MRK",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 18, score 9.9"
+  },
+  {
+   "side": "buy",
+   "symbol": "COP",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 19, score 9.5"
+  },
+  {
+   "side": "buy",
+   "symbol": "MSFT",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 20, score 8.8"
+  },
+  {
+   "side": "buy",
+   "symbol": "CVX",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 22, score 8.2"
+  },
+  {
+   "side": "buy",
+   "symbol": "USO",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 23, score 7.8"
+  },
+  {
+   "side": "buy",
+   "symbol": "CSCO",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 25, score 7.6"
+  },
+  {
+   "side": "buy",
+   "symbol": "COST",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 26, score 7.1"
+  },
+  {
+   "side": "buy",
+   "symbol": "DE",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 27, score 6.2"
+  },
+  {
+   "side": "buy",
+   "symbol": "TXN",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 28, score 6.1"
+  },
+  {
+   "side": "buy",
+   "symbol": "LMT",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 29, score 6.1"
+  },
+  {
+   "side": "buy",
+   "symbol": "PFE",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 30, score 5.9"
+  },
+  {
+   "side": "buy",
+   "symbol": "XLE",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 31, score 5.8"
+  },
+  {
+   "side": "buy",
+   "symbol": "XOM",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 32, score 5.6"
+  },
+  {
+   "side": "buy",
+   "symbol": "XLP",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 33, score 5.3"
+  },
+  {
+   "side": "buy",
+   "symbol": "JNJ",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 34, score 5.3"
+  },
+  {
+   "side": "buy",
+   "symbol": "TM",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 35, score 5.1"
+  },
+  {
+   "side": "buy",
+   "symbol": "INDA",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 36, score 4.6"
+  },
+  {
+   "side": "buy",
+   "symbol": "META",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 37, score 4.4"
+  },
+  {
+   "side": "buy",
+   "symbol": "ABT",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 38, score 4.1"
+  },
+  {
+   "side": "buy",
+   "symbol": "AMZN",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 39, score 4.0"
+  },
+  {
+   "side": "buy",
+   "symbol": "XLF",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 40, score 3.8"
+  },
+  {
+   "side": "buy",
+   "symbol": "WMT",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 41, score 3.4"
+  },
+  {
+   "side": "buy",
+   "symbol": "SBUX",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 42, score 3.2"
+  },
+  {
+   "side": "buy",
+   "symbol": "LIN",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 44, score 2.5"
+  },
+  {
+   "side": "buy",
+   "symbol": "EWU",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 49, score 1.0"
+  },
+  {
+   "side": "buy",
+   "symbol": "XLY",
+   "notional": 2227.27,
+   "reason": "en tendance, rang 50, score 1.0"
+  }
+ ]
+}
