@@ -1,0 +1,6 @@
+{
+ "maj": "2026-12-10 12h30",
+ "auteur": "Claude, analyste de la poche",
+ "explication": "Entreprises que le bot ne doit plus acheter, et qu'il vend s'il les détient, avec la raison tirée de l'actualité ou des comptes.",
+ "exclus": {}
+}
