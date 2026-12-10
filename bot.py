@@ -12,8 +12,10 @@ Commandes :
                                      journal publié dans le dépôt toutes les 10 min
 """
 import argparse
+import json
 import subprocess
 import time
+import urllib.request
 
 import config
 import journal
@@ -129,10 +131,14 @@ def run_cycle(broker, state, dry=False, closes=None):
         closes = broker.daily_closes(config.ETF + config.STOCKS, config.CRYPTO)
     live = broker.latest_prices(config.ETF + config.STOCKS, config.CRYPTO)
     signals = strategy.compute_signals(closes, live)
+    exclus = apply_avis(signals, load_avis())
     positions, _ = own_positions(broker, state)
     to_signal = {norm(s.symbol): s.symbol for s in signals}  # BTCUSD -> BTC/USD
     held = {to_signal.get(p["symbol"], p["symbol"]): p["market_value"] for p in positions}
     orders = strategy.plan_orders(signals, held, acc["equity"], paused=state.get("paused", False))
+    for o in orders:
+        if o["side"] == "sell" and o["symbol"].upper() in exclus:
+            o["reason"] = "avis de Claude : " + str(exclus[o["symbol"].upper()])
     is_open = broker.market_open()
     price = {s.symbol: s.close for s in signals}
     by_norm = {p["symbol"]: p for p in positions}
@@ -157,6 +163,35 @@ def run_cycle(broker, state, dry=False, closes=None):
     journal.report(acc, positions, signals, state, done)
     state["last_cycle"] = journal.now()
     return orders
+
+
+AVIS_URL = "https://raw.githubusercontent.com/chauvino/louis-bot/main/avis.json"
+
+
+def load_avis():
+    """Lit les avis de Claude (actualité, comptes) : entreprises à exclure ou à vendre, avec la raison.
+
+    Fichier avis.json du dépôt, relu à chaque analyse (toutes les 5 minutes) pendant une session.
+    """
+    try:
+        url = getattr(config, "AVIS_URL", AVIS_URL) + f"?t={int(time.time())}"
+        with urllib.request.urlopen(url, timeout=10) as r:
+            return json.loads(r.read().decode())
+    except Exception:
+        try:
+            with open("avis.json") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+
+
+def apply_avis(signals, avis):
+    """Une entreprise exclue par Claude n'est plus achetée, et elle est vendue si elle est détenue."""
+    exclus = {k.upper(): v for k, v in (avis.get("exclus") or {}).items()}
+    for s in signals:
+        if s.symbol.upper() in exclus:
+            s.eligible, s.enter, s.exit = False, False, True
+    return exclus
 
 
 # Compatibilité avec la première version
