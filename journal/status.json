@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-10 22:40 UTC",
- "equity": 87.852489,
+ "updated": "2026-12-10 22:50 UTC",
+ "equity": 87.83856800000001,
  "cash": 1.09,
  "budget_eur": 90.18,
  "eurusd": 1.089,
- "equity_eur": 80.67,
+ "equity_eur": 80.66,
  "cash_eur": 1.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -12,46 +12,46 @@
   {
    "symbol": "AAPL",
    "qty": 0.031473974,
-   "market_value": 10.739546,
+   "market_value": 10.742628,
    "avg_entry": 350.766,
-   "price": 341.2199,
-   "unrealized_plpc": -0.02722,
+   "price": 341.3178,
+   "unrealized_plpc": -0.02694,
    "is_crypto": false
   },
   {
    "symbol": "ABBV",
    "qty": 0.03802648,
-   "market_value": 11.141759,
+   "market_value": 11.137956,
    "avg_entry": 290.324,
-   "price": 293.0,
-   "unrealized_plpc": 0.00922,
+   "price": 292.9,
+   "unrealized_plpc": 0.00887,
    "is_crypto": false
   },
   {
    "symbol": "CSCO",
    "qty": 0.091892791,
-   "market_value": 10.614536,
+   "market_value": 10.613617,
    "avg_entry": 120.14,
-   "price": 115.51,
-   "unrealized_plpc": -0.03854,
+   "price": 115.5,
+   "unrealized_plpc": -0.03862,
    "is_crypto": false
   },
   {
    "symbol": "DIS",
    "qty": 0.083084981,
-   "market_value": 10.985496,
+   "market_value": 10.987224,
    "avg_entry": 132.876,
-   "price": 132.22,
-   "unrealized_plpc": -0.00494,
+   "price": 132.2408,
+   "unrealized_plpc": -0.00478,
    "is_crypto": false
   },
   {
    "symbol": "KO",
    "qty": 0.115413565,
-   "market_value": 10.980447,
+   "market_value": 10.988526,
    "avg_entry": 95.656,
-   "price": 95.14,
-   "unrealized_plpc": -0.00539,
+   "price": 95.21,
+   "unrealized_plpc": -0.00466,
    "is_crypto": false
   },
   {
@@ -66,10 +66,10 @@
   {
    "symbol": "PLTR",
    "qty": 0.058127902,
-   "market_value": 10.464766,
+   "market_value": 10.442678,
    "avg_entry": 189.926,
-   "price": 180.03,
-   "unrealized_plpc": -0.0521,
+   "price": 179.65,
+   "unrealized_plpc": -0.05411,
    "is_crypto": false
   },
   {
