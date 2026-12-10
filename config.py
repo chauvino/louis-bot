@@ -27,15 +27,22 @@ STOCKS = [
 
 CRYPTO = ["BTC/USD", "ETH/USD", "SOL/USD"]
 
+# ---------- Budget du test ----------
+# Règle de Dodo : le capital de départ réel est 500 €, les tests se font avec 100 €.
+# Le compte Alpaca Paper contient 100 000 $ : le bot n'en utilise que BUDGET_EUR.
+BUDGET_EUR = 100
+EURUSD = 1.089                      # taux figé au lancement du test, pour convertir en €
+BUDGET_USD = round(BUDGET_EUR * EURUSD, 2)
+
 # ---------- Stratégie (identique à la Rotation 100 du Desk) ----------
 SMA_FAST = 50            # moyenne courte, en jours de bourse
 SMA_SLOW = 200           # moyenne longue
-MAX_POSITIONS = 100      # nombre maximum de lignes
-MAX_WEIGHT = 0.05        # 5 % maximum par ligne
+MAX_POSITIONS = 10       # nombre maximum de lignes (test à 100 €)
+MAX_WEIGHT = 0.10        # 10 % maximum par ligne
 CRYPTO_MAX_TOTAL = 0.05  # 5 % maximum en crypto, toutes lignes confondues
 CASH_RESERVE = 0.02      # 2 % gardés en cash
-RANK_BUFFER = 10         # une ligne n'est vendue que si elle sort du top N + 10
-MIN_ORDER_USD = 10       # pas d'ordre plus petit que ça
+RANK_BUFFER = 5          # une ligne n'est vendue que si elle sort du top N + 5
+MIN_ORDER_USD = 1        # minimum accepté par Alpaca pour un ordre en montant
 BAND = 0.01              # marge anti-faux signaux : entrée à +1 % au-dessus de la moyenne 200 j, sortie à -1 % en dessous
 
 # ---------- Surveillance continue (mode "live" et "cycle") ----------
@@ -47,7 +54,7 @@ HISTORY_REFRESH_SECONDS = 6 * 3600  # rechargement de l'historique quotidien : t
 STOP_LOSS = -0.15        # vente d'une ligne à -15 % sous son prix moyen d'achat
 DRAWDOWN_PAUSE = -0.12   # à -12 % sous le plus haut du compte : plus aucun achat
 DRAWDOWN_EXIT = -0.25    # à -25 % : tout est vendu et le bot se met en pause
-MAX_ORDER_USD = 20_000   # garde-fou : aucun ordre au-dessus de ce montant
+MAX_ORDER_USD = 50       # garde-fou : aucun ordre au-dessus de ce montant
 
 # ---------- Fichiers ----------
 JOURNAL_DIR = "journal"
