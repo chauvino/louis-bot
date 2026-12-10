@@ -1,11 +1,21 @@
 {
  "peak_equity": 98.21,
  "paused": false,
- "last_drawdown": 0.0,
+ "last_drawdown": -0.0909,
  "risk_level": "ok",
- "last_cycle": "2026-12-10 14:27 UTC",
+ "last_cycle": "2026-12-10 14:38 UTC",
  "budget_eur": 90.18,
- "v_cash": 98.21,
- "own": [],
- "test_start": "2026-12-10 10:33 UTC"
+ "v_cash": 1.09,
+ "own": [
+  "V",
+  "PLTR",
+  "DIS",
+  "ABBV",
+  "AAPL",
+  "KO",
+  "CSCO",
+  "LMT"
+ ],
+ "test_start": "2026-12-10 10:33 UTC",
+ "fees_usd": 8.72
 }
