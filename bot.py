@@ -190,7 +190,7 @@ def apply_avis(signals, avis):
     exclus = {k.upper(): v for k, v in (avis.get("exclus") or {}).items()}
     for s in signals:
         if s.symbol.upper() in exclus:
-            s.eligible, s.enter, s.exit = False, False, True
+            s.eligible, s.enter, s.exit, s.avis = False, False, True, True
     return exclus
 
 
