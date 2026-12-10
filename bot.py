@@ -30,7 +30,7 @@ def _load_env():
         pass
 
 
-# ---------- Budget du test (100 €) ----------
+# ---------- Budget de la poche de test ----------
 def ensure_budget(state):
     """Démarre ou redémarre le test si le budget a changé : cash virtuel = budget, plus haut = budget."""
     if state.get("budget_eur") != config.BUDGET_EUR:
@@ -57,14 +57,16 @@ def account(broker, state):
 def bought(state, symbol, notional, oid):
     if str(oid).startswith("ignoré"):
         return
-    state["v_cash"] = round(state["v_cash"] - notional, 4)
+    state["v_cash"] = round(state["v_cash"] - notional - config.FEE_USD, 4)
+    state["fees_usd"] = round(state.get("fees_usd", 0) + config.FEE_USD, 4)
     s = norm(symbol)
     if s not in state["own"]:
         state["own"].append(s)
 
 
 def sold(state, p):
-    state["v_cash"] = round(state["v_cash"] + p["market_value"], 4)
+    state["v_cash"] = round(state["v_cash"] + p["market_value"] - config.FEE_USD, 4)
+    state["fees_usd"] = round(state.get("fees_usd", 0) + config.FEE_USD, 4)
     state["own"] = [s for s in state["own"] if s != p["symbol"]]
 
 
@@ -142,7 +144,7 @@ def run_cycle(broker, state, dry=False, closes=None):
             if norm(o["symbol"]) in by_norm:
                 sold(state, by_norm[norm(o["symbol"])])
         else:
-            if wait_old or o["notional"] > state["v_cash"] - 0.01:
+            if wait_old or o["notional"] + config.FEE_USD > state["v_cash"] - 0.01:
                 continue  # le test n'a plus assez de cash
             oid = "a blanc" if dry else broker.buy(o["symbol"], o["notional"], price[o["symbol"]])
             bought(state, o["symbol"], o["notional"], oid)
