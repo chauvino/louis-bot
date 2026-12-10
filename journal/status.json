@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-10 23:00 UTC",
- "equity": 87.77130600000001,
+ "updated": "2026-12-10 23:10 UTC",
+ "equity": 87.86600800000001,
  "cash": 1.09,
  "budget_eur": 90.18,
  "eurusd": 1.089,
- "equity_eur": 80.6,
+ "equity_eur": 80.69,
  "cash_eur": 1.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -12,28 +12,28 @@
   {
    "symbol": "AAPL",
    "qty": 0.031473974,
-   "market_value": 10.736717,
+   "market_value": 10.748362,
    "avg_entry": 350.766,
-   "price": 341.13,
-   "unrealized_plpc": -0.02747,
+   "price": 341.5,
+   "unrealized_plpc": -0.02642,
    "is_crypto": false
   },
   {
    "symbol": "ABBV",
    "qty": 0.03802648,
-   "market_value": 11.137956,
+   "market_value": 11.141759,
    "avg_entry": 290.324,
-   "price": 292.9,
-   "unrealized_plpc": 0.00887,
+   "price": 293.0,
+   "unrealized_plpc": 0.00922,
    "is_crypto": false
   },
   {
    "symbol": "CSCO",
    "qty": 0.091892791,
-   "market_value": 10.597996,
+   "market_value": 10.625563,
    "avg_entry": 120.14,
-   "price": 115.33,
-   "unrealized_plpc": -0.04004,
+   "price": 115.63,
+   "unrealized_plpc": -0.03754,
    "is_crypto": false
   },
   {
@@ -48,10 +48,10 @@
   {
    "symbol": "KO",
    "qty": 0.115413565,
-   "market_value": 10.97583,
+   "market_value": 10.982489,
    "avg_entry": 95.656,
-   "price": 95.1,
-   "unrealized_plpc": -0.00581,
+   "price": 95.1577,
+   "unrealized_plpc": -0.00521,
    "is_crypto": false
   },
   {
@@ -66,19 +66,19 @@
   {
    "symbol": "PLTR",
    "qty": 0.058127902,
-   "market_value": 10.411289,
+   "market_value": 10.442678,
    "avg_entry": 189.926,
-   "price": 179.11,
-   "unrealized_plpc": -0.05695,
+   "price": 179.65,
+   "unrealized_plpc": -0.05411,
    "is_crypto": false
   },
   {
    "symbol": "V",
    "qty": 0.025257493,
-   "market_value": 10.860722,
+   "market_value": 10.874361,
    "avg_entry": 437.098,
-   "price": 430.0,
-   "unrealized_plpc": -0.01624,
+   "price": 430.54,
+   "unrealized_plpc": -0.015,
    "is_crypto": false
   }
  ],
