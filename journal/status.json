@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-10 23:20 UTC",
- "equity": 87.809133,
+ "updated": "2026-12-10 23:30 UTC",
+ "equity": 87.854207,
  "cash": 1.09,
  "budget_eur": 90.18,
  "eurusd": 1.089,
- "equity_eur": 80.63,
+ "equity_eur": 80.67,
  "cash_eur": 1.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -12,19 +12,19 @@
   {
    "symbol": "AAPL",
    "qty": 0.031473974,
-   "market_value": 10.75151,
+   "market_value": 10.735458,
    "avg_entry": 350.766,
-   "price": 341.6,
-   "unrealized_plpc": -0.02613,
+   "price": 341.09,
+   "unrealized_plpc": -0.02759,
    "is_crypto": false
   },
   {
    "symbol": "ABBV",
    "qty": 0.03802648,
-   "market_value": 11.141759,
+   "market_value": 11.14328,
    "avg_entry": 290.324,
-   "price": 293.0,
-   "unrealized_plpc": 0.00922,
+   "price": 293.04,
+   "unrealized_plpc": 0.00936,
    "is_crypto": false
   },
   {
@@ -39,46 +39,46 @@
   {
    "symbol": "DIS",
    "qty": 0.083084981,
-   "market_value": 10.992484,
+   "market_value": 11.001282,
    "avg_entry": 132.876,
-   "price": 132.3041,
-   "unrealized_plpc": -0.0043,
+   "price": 132.41,
+   "unrealized_plpc": -0.00351,
    "is_crypto": false
   },
   {
    "symbol": "KO",
    "qty": 0.115413565,
-   "market_value": 10.952747,
+   "market_value": 10.985063,
    "avg_entry": 95.656,
-   "price": 94.9,
-   "unrealized_plpc": -0.0079,
+   "price": 95.18,
+   "unrealized_plpc": -0.00498,
    "is_crypto": false
   },
   {
    "symbol": "LMT",
    "qty": 0.017787745,
-   "market_value": 10.975217,
+   "market_value": 10.999052,
    "avg_entry": 620.652,
-   "price": 617.01,
-   "unrealized_plpc": -0.00587,
+   "price": 618.35,
+   "unrealized_plpc": -0.00371,
    "is_crypto": false
   },
   {
    "symbol": "PLTR",
    "qty": 0.058127902,
-   "market_value": 10.425175,
+   "market_value": 10.420589,
    "avg_entry": 189.926,
-   "price": 179.3489,
-   "unrealized_plpc": -0.05569,
+   "price": 179.27,
+   "unrealized_plpc": -0.05611,
    "is_crypto": false
   },
   {
    "symbol": "V",
    "qty": 0.025257493,
-   "market_value": 10.874361,
+   "market_value": 10.873603,
    "avg_entry": 437.098,
-   "price": 430.54,
-   "unrealized_plpc": -0.015,
+   "price": 430.51,
+   "unrealized_plpc": -0.01507,
    "is_crypto": false
   }
  ],
