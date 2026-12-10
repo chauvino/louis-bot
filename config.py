@@ -46,7 +46,9 @@ MIN_ORDER_USD = 1        # minimum accepté par Alpaca pour un ordre en montant
 BAND = 0.01              # marge anti-faux signaux : entrée à +1 % au-dessus de la moyenne 200 j, sortie à -1 % en dessous
 
 # ---------- Surveillance continue (mode "live" et "cycle") ----------
-CHECK_SECONDS = 60           # contrôle du risque : chaque minute
+CHECK_SECONDS = 60           # contrôle du risque : chaque minute (mode live sur serveur)
+FAST_CHECK_SECONDS = 15      # contrôle du risque en session GitHub : toutes les 15 secondes
+PUSH_SECONDS = 600           # journal publié dans le dépôt toutes les 10 minutes
 SIGNAL_SECONDS = 300         # analyse complète avec les cours en direct : toutes les 5 minutes
 HISTORY_REFRESH_SECONDS = 6 * 3600  # rechargement de l'historique quotidien : toutes les 6 heures
 
