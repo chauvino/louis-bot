@@ -2,7 +2,7 @@ name: Dodo Bot (simulation Alpaca)
 
 on:
   schedule:
-    - cron: "*/20 * * * *"        # relance une session dès que la précédente se termine
+    - cron: "*/20 * * * *"        # filet de secours si la chaîne de sessions s'arrête
   workflow_dispatch:
     inputs:
       command:
@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write                  # pour relancer la session suivante tout seul
 
 concurrency:
   group: dodo-bot
@@ -22,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
+      - name: Noter l'heure de départ
+        run: echo "START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -51,3 +54,17 @@ jobs:
           git add journal
           git diff --cached --quiet || git commit -m "Journal du bot ($(date -u +%F' '%H:%M))"
           git pull --rebase --autostash && git push
+      - name: Relancer la session suivante
+        # Chaîne 24 h/24 sans dépendre du cron de GitHub, qui saute souvent des passages.
+        # Garde-fou : pas de relance si la session a duré moins de 30 min (panne, clés refusées...).
+        if: always() && steps.cmd.outputs.c == 'session'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ELAPSED=$(( $(date +%s) - START ))
+          if [ "$ELAPSED" -ge 1800 ]; then
+            gh workflow run bot.yml --repo "${{ github.repository }}" --ref main -f command=session
+            echo "Session suivante demandée."
+          else
+            echo "Session trop courte ($ELAPSED s) : pas de relance automatique."
+          fi
