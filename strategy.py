@@ -21,6 +21,7 @@ class Signal:
     rank: int = 0
     enter: bool = False   # assez au-dessus de la moyenne pour ouvrir une ligne
     exit: bool = False    # assez en dessous pour fermer une ligne
+    avis: bool = False    # Claude a exclu l'entreprise (comptes ou actualité) : avis.json
 
 
 def compute_signals(closes: pd.DataFrame, live: dict | None = None) -> list[Signal]:
@@ -81,6 +82,12 @@ def plan_orders(signals: list[Signal], held: dict[str, float], equity: float,
         sig = by_sym.get(sym)
         if sig is None:
             continue  # pas de donnée fraîche : on ne touche à rien
+        if config.SELL_ONLY_ON_AVIS:
+            # Règle de Dodo : chaque aller-retour coûte 2 €. On ne vend pas pour un mouvement de cours.
+            # Ventes possibles : avis de Claude (ici), stop-loss et coupe-circuit (risk.py).
+            if sig.avis:
+                orders.append(dict(side="sell", symbol=sym, notional=value, reason="avis de Claude"))
+            continue
         if sig.exit:
             orders.append(dict(side="sell", symbol=sym, notional=value,
                                reason=f"hors tendance (prix {sig.close:.2f} vs moy. 200 j {sig.sma_slow:.2f})"))
