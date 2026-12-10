@@ -26,10 +26,64 @@ def _load_env():
         pass
 
 
+# ---------- Budget du test (100 €) ----------
+def ensure_budget(state):
+    """Démarre ou redémarre le test si le budget a changé : cash virtuel = budget, plus haut = budget."""
+    if state.get("budget_eur") != config.BUDGET_EUR:
+        state.update(budget_eur=config.BUDGET_EUR, v_cash=config.BUDGET_USD, peak_equity=config.BUDGET_USD,
+                     own=[], paused=False, test_start=journal.now())
+
+
+def own_positions(broker, state):
+    """Seules les lignes achetées depuis le début du test comptent. Les autres sont l'ancien portefeuille."""
+    own = set(state.get("own", []))
+    allp = broker.positions()
+    return [p for p in allp if p["symbol"] in own], [p for p in allp if p["symbol"] not in own]
+
+
+def account(broker, state):
+    """Compte du test : cash virtuel + valeur des lignes du test, en $ et en €."""
+    mine, _ = own_positions(broker, state)
+    eq = state["v_cash"] + sum(p["market_value"] for p in mine)
+    return dict(equity=eq, cash=state["v_cash"], budget_eur=config.BUDGET_EUR, eurusd=config.EURUSD,
+                equity_eur=round(eq / config.EURUSD, 2), cash_eur=round(state["v_cash"] / config.EURUSD, 2),
+                start=state.get("test_start"))
+
+
+def bought(state, symbol, notional, oid):
+    if str(oid).startswith("ignoré"):
+        return
+    state["v_cash"] = round(state["v_cash"] - notional, 4)
+    s = norm(symbol)
+    if s not in state["own"]:
+        state["own"].append(s)
+
+
+def sold(state, p):
+    state["v_cash"] = round(state["v_cash"] + p["market_value"], 4)
+    state["own"] = [s for s in state["own"] if s != p["symbol"]]
+
+
+def clear_legacy(broker, state, dry):
+    """Vend l'ancien portefeuille de 100 000 $, sans le compter dans le test."""
+    _, legacy = own_positions(broker, state)
+    done = []
+    if not legacy:
+        return done
+    is_open = broker.market_open()
+    for p in legacy:
+        if p["is_crypto"] or is_open:
+            oid = "a blanc" if dry else broker.sell_all(p["symbol"])
+            journal.trade("vente", p["symbol"], p["market_value"], p["price"], "ancien portefeuille, hors test 100 €", oid, dry)
+            done.append(dict(side="sell", symbol=p["symbol"], notional=p["market_value"], reason="ancien portefeuille"))
+    return done
+
+
 def run_check(broker, state, dry=False):
     """Agent de risque : coupe-circuit sur le compte, stop-loss sur chaque ligne."""
-    acc = broker.account()
-    positions = broker.positions()
+    ensure_budget(state)
+    acc = account(broker, state)
+    positions, _ = own_positions(broker, state)
     dd, level = risk.update_drawdown(state, acc["equity"])
     done = []
     is_open = None
@@ -37,6 +91,7 @@ def run_check(broker, state, dry=False):
         for p in positions:
             oid = "a blanc" if dry else broker.sell_all(p["symbol"])
             journal.trade("vente", p["symbol"], p["market_value"], p["price"], f"coupe-circuit, compte à {dd*100:.1f} %", oid, dry)
+            sold(state, p)
             done.append(dict(side="sell", symbol=p["symbol"], notional=p["market_value"], reason="coupe-circuit"))
         state["paused"] = True
     else:
@@ -47,6 +102,7 @@ def run_check(broker, state, dry=False):
                 oid = "a blanc" if dry else broker.sell_all(p["symbol"])
                 journal.trade("vente", p["symbol"], p["market_value"], p["price"],
                               f"stop-loss {p['unrealized_plpc']*100:.1f} %", oid, dry)
+                sold(state, p)
                 done.append(dict(side="sell", symbol=p["symbol"], notional=p["market_value"], reason="stop-loss"))
         if level == "pause":
             state["paused"] = True
@@ -58,28 +114,39 @@ def run_check(broker, state, dry=False):
 def run_cycle(broker, state, dry=False, closes=None):
     """Un passage complet : risque, puis classement avec les cours en direct, puis ordres."""
     acc, done = run_check(broker, state, dry)
+    legacy = clear_legacy(broker, state, dry)
+    done += legacy
+    _, still_old = own_positions(broker, state)
+    wait_old = bool(legacy or still_old)  # on n'achète rien tant que l'ancien portefeuille n'est pas vendu
+    acc = account(broker, state)
     if closes is None:
         closes = broker.daily_closes(config.ETF + config.STOCKS, config.CRYPTO)
     live = broker.latest_prices(config.ETF + config.STOCKS, config.CRYPTO)
     signals = strategy.compute_signals(closes, live)
-    positions = broker.positions()
+    positions, _ = own_positions(broker, state)
     to_signal = {norm(s.symbol): s.symbol for s in signals}  # BTCUSD -> BTC/USD
     held = {to_signal.get(p["symbol"], p["symbol"]): p["market_value"] for p in positions}
     orders = strategy.plan_orders(signals, held, acc["equity"], paused=state.get("paused", False))
     is_open = broker.market_open()
     price = {s.symbol: s.close for s in signals}
+    by_norm = {p["symbol"]: p for p in positions}
     for o in orders:
         if "/" not in o["symbol"] and not is_open:
             continue  # actions : on attend l'ouverture de Wall Street, les cryptos passent 24 h/24
         if o["side"] == "sell":
             oid = "a blanc" if dry else broker.sell_all(o["symbol"])
+            if norm(o["symbol"]) in by_norm:
+                sold(state, by_norm[norm(o["symbol"])])
         else:
+            if wait_old or o["notional"] > state["v_cash"] - 0.01:
+                continue  # le test n'a plus assez de cash
             oid = "a blanc" if dry else broker.buy(o["symbol"], o["notional"], price[o["symbol"]])
+            bought(state, o["symbol"], o["notional"], oid)
         journal.trade("achat" if o["side"] == "buy" else "vente", o["symbol"], o["notional"],
                       price.get(o["symbol"], 0), o["reason"], oid, dry)
         done.append(o)
-    acc = broker.account()
-    positions = broker.positions()
+    acc = account(broker, state)
+    positions, _ = own_positions(broker, state)
     journal.equity(acc, len(positions), state.get("last_drawdown", 0), state.get("risk_level", "ok"))
     journal.report(acc, positions, signals, state, done)
     state["last_cycle"] = journal.now()
@@ -135,7 +202,7 @@ def main():
         run_live(broker, state, args.dry_run)
     elif args.command == "check":
         acc, done = run_check(broker, state, args.dry_run)
-        print(f"Compte {acc['equity']:,.2f} $ · {len(done)} vente(s) de sécurité")
+        print(f"Test {acc['equity_eur']:,.2f} € ({acc['equity']:,.2f} $) · {len(done)} vente(s) de sécurité")
     else:
         orders = run_cycle(broker, state, args.dry_run)
         print(f"{len(orders)} ordre(s) prévu(s)")
