@@ -27,20 +27,31 @@ STOCKS = [
 
 CRYPTO = ["BTC/USD", "ETH/USD", "SOL/USD"]
 
+# ---------- Filtre qualité (choisi par Claude après lecture des comptes) ----------
+# Seules ces entreprises peuvent entrer dans la poche : tendance haussière ET comptes solides
+# (Piotroski >= 7, Altman >= 2,5, ventes en hausse). Liste revue par Claude chaque lundi.
+# Liste vide = tout l'univers ci-dessus.
+QUALITY = ["V", "AAPL", "CSCO", "PLTR", "KO", "ABBV", "DIS", "LMT"]
+if QUALITY:
+    ETF, STOCKS, CRYPTO = [], list(QUALITY), []
+
 # ---------- Budget du test ----------
-# Règle de Dodo : le capital de départ réel est 500 €, les tests se font avec 100 €.
-# Le compte Alpaca Paper contient 100 000 $ : le bot n'en utilise que BUDGET_EUR.
-BUDGET_EUR = 100
+# Règle de Dodo : capital réel 500 €, dont 400 € au chaud. Une seule poche de test, partie de 100 €
+# le 8 déc. 2026, qui réutilise ce qu'elle gagne ou perd. Le 10 déc. à 11h30, la poche vaut 90,18 €
+# et passe sous la garde du bot. Le compte Alpaca Paper contient plus : le bot n'utilise que la poche.
+BUDGET_EUR = 90.18
+FEE_EUR = 1.0                       # 1 € par ordre, comme chez Trade Republic
 EURUSD = 1.089                      # taux figé au lancement du test, pour convertir en €
 BUDGET_USD = round(BUDGET_EUR * EURUSD, 2)
+FEE_USD = round(FEE_EUR * EURUSD, 2)
 
 # ---------- Stratégie (identique à la Rotation 100 du Desk) ----------
 SMA_FAST = 50            # moyenne courte, en jours de bourse
 SMA_SLOW = 200           # moyenne longue
-MAX_POSITIONS = 10       # nombre maximum de lignes (test à 100 €)
-MAX_WEIGHT = 0.10        # 10 % maximum par ligne
+MAX_POSITIONS = 8        # nombre maximum de lignes
+MAX_WEIGHT = 0.15        # 15 % maximum par ligne
 CRYPTO_MAX_TOTAL = 0.05  # 5 % maximum en crypto, toutes lignes confondues
-CASH_RESERVE = 0.02      # 2 % gardés en cash
+CASH_RESERVE = 0.10      # 10 % gardés en cash, pour payer les frais
 RANK_BUFFER = 5          # une ligne n'est vendue que si elle sort du top N + 5
 MIN_ORDER_USD = 1        # minimum accepté par Alpaca pour un ordre en montant
 BAND = 0.01              # marge anti-faux signaux : entrée à +1 % au-dessus de la moyenne 200 j, sortie à -1 % en dessous
