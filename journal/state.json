@@ -1,7 +1,11 @@
 {
- "peak_equity": 100000.0,
+ "peak_equity": 108.9,
  "paused": false,
- "last_drawdown": -0.004,
+ "last_drawdown": 0.0,
  "risk_level": "ok",
- "last_cycle": "2026-12-10 04:37 UTC"
+ "last_cycle": "2026-12-10 09:07 UTC",
+ "budget_eur": 100,
+ "v_cash": 108.9,
+ "own": [],
+ "test_start": "2026-12-10 09:06 UTC"
 }
