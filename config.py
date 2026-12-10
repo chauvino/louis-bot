@@ -54,6 +54,7 @@ CRYPTO_MAX_TOTAL = 0.05  # 5 % maximum en crypto, toutes lignes confondues
 CASH_RESERVE = 0.10      # 10 % gardés en cash, pour payer les frais
 RANK_BUFFER = 5          # une ligne n'est vendue que si elle sort du top N + 5
 MIN_ORDER_USD = 1        # minimum accepté par Alpaca pour un ordre en montant
+SELL_ONLY_ON_AVIS = True  # vente seulement sur avis de Claude (raison d'achat cassée) ou stop-loss, jamais sur un mouvement de cours
 BAND = 0.01              # marge anti-faux signaux : entrée à +1 % au-dessus de la moyenne 200 j, sortie à -1 % en dessous
 
 # ---------- Surveillance continue (mode "live" et "cycle") ----------
