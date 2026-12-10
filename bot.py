@@ -7,8 +7,12 @@ Commandes :
   python bot.py rebalance            alias de cycle
   python bot.py cycle --dry-run      calcule les ordres sans les envoyer
   python bot.py resume               relance le bot après une pause du coupe-circuit
+  python bot.py session --minutes 340  surveillance continue pendant 340 min (GitHub Actions) :
+                                     risque toutes les 15 s, analyse complète toutes les 5 min,
+                                     journal publié dans le dépôt toutes les 10 min
 """
 import argparse
+import subprocess
 import time
 
 import config
@@ -183,10 +187,53 @@ def run_live(broker, state, dry=False):
         time.sleep(config.CHECK_SECONDS)
 
 
+def push_journal():
+    """Publie le journal dans le dépôt GitHub pendant une longue session (ignore les erreurs)."""
+    cmds = [["git", "add", "journal"],
+            ["git", "commit", "-q", "-m", f"Journal du bot ({journal.now()})"],
+            ["git", "pull", "-q", "--rebase", "--autostash"],
+            ["git", "push", "-q"]]
+    for c in cmds:
+        r = subprocess.run(c, capture_output=True, text=True)
+        if r.returncode != 0 and c[1] == "commit":
+            return  # rien de nouveau à publier
+
+
+def run_session(broker, state, dry=False, minutes=340):
+    """Surveillance continue bornée dans le temps : pour GitHub Actions (6 h maximum par passage)."""
+    end = time.time() + minutes * 60
+    closes, closes_at, signal_at, push_at = None, 0.0, 0.0, time.time()
+    print(f"Session de {minutes} min : risque toutes les {config.FAST_CHECK_SECONDS} s.")
+    while time.time() < end:
+        t = time.time()
+        try:
+            if closes is None or t - closes_at > config.HISTORY_REFRESH_SECONDS:
+                closes = broker.daily_closes(config.ETF + config.STOCKS, config.CRYPTO)
+                closes_at = t
+            if t - signal_at >= config.SIGNAL_SECONDS:
+                orders = run_cycle(broker, state, dry, closes)
+                signal_at = t
+                print(f"{journal.now()} analyse complète, {len(orders)} ordre(s) prévu(s)")
+            else:
+                _, done = run_check(broker, state, dry)
+                if done:
+                    print(f"{journal.now()} {len(done)} vente(s) de sécurité")
+            journal.save_state(state)
+            if t - push_at >= config.PUSH_SECONDS:
+                push_journal()
+                push_at = t
+        except Exception as e:  # une panne réseau ne doit pas tuer la session
+            print(f"{journal.now()} erreur, nouvel essai : {e}")
+        time.sleep(config.FAST_CHECK_SECONDS)
+    journal.save_state(state)
+    print("Fin de session.")
+
+
 def main():
     _load_env()
     ap = argparse.ArgumentParser(description="Dodo Bot, simulation Alpaca")
-    ap.add_argument("command", choices=["live", "cycle", "rebalance", "check", "resume"])
+    ap.add_argument("command", choices=["live", "cycle", "rebalance", "check", "resume", "session"])
+    ap.add_argument("--minutes", type=int, default=340, help="durée d'une session")
     ap.add_argument("--dry-run", action="store_true", help="calcule sans envoyer d'ordre")
     args = ap.parse_args()
     state = journal.load_state()
@@ -200,6 +247,8 @@ def main():
     broker = AlpacaBroker()
     if args.command == "live":
         run_live(broker, state, args.dry_run)
+    elif args.command == "session":
+        run_session(broker, state, args.dry_run, args.minutes)
     elif args.command == "check":
         acc, done = run_check(broker, state, args.dry_run)
         print(f"Test {acc['equity_eur']:,.2f} € ({acc['equity']:,.2f} $) · {len(done)} vente(s) de sécurité")
