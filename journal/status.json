@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-11 02:51 UTC",
- "equity": 87.594711,
+ "updated": "2026-12-11 03:01 UTC",
+ "equity": 87.590963,
  "cash": 1.09,
  "budget_eur": 90.18,
  "eurusd": 1.089,
- "equity_eur": 80.44,
+ "equity_eur": 80.43,
  "cash_eur": 1.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -12,10 +12,10 @@
   {
    "symbol": "AAPL",
    "qty": 0.031473974,
-   "market_value": 10.724127,
+   "market_value": 10.720379,
    "avg_entry": 350.766,
-   "price": 340.73,
-   "unrealized_plpc": -0.02861,
+   "price": 340.6109,
+   "unrealized_plpc": -0.02895,
    "is_crypto": false
   },
   {
