@@ -94,3 +94,10 @@ date,sens,symbole,montant_usd,prix_estime,raison,id_ordre,simulation_a_blanc
 2026-12-10 14:38 UTC,achat,CSCO,11.05,120.07,"en tendance, rang 7, score 8.2",3e49bbab-f763-462a-85ef-1514de0173fb,non
 2026-12-10 14:38 UTC,achat,LMT,11.05,619.585,"en tendance, rang 8, score 5.9",c613605f-efac-4e86-82e7-e565732e2ae8,non
 2026-12-11 10:14 UTC,apport,CASH,435.6,1,apport de 400.00 € dans la poche de test,apport,non
+2026-12-11 14:30 UTC,achat,DIS,106.72,132.445,"renfort, ligne à 11.01 $ pour une cible de 117.73 $",6ff1c29b-26fb-4651-9478-e69bb79e62c5,non
+2026-12-11 14:30 UTC,achat,V,106.92,425.15,"renfort, ligne à 10.81 $ pour une cible de 117.73 $",74fdf45c-9e81-42ec-8c0c-9ec82f133740,non
+2026-12-11 14:30 UTC,achat,ABBV,106.61,292.4,"renfort, ligne à 11.12 $ pour une cible de 117.73 $",6cddc3a6-0726-4d65-9d0c-474a4862825d,non
+2026-12-11 14:30 UTC,achat,PLTR,107.37,177.905,"renfort, ligne à 10.36 $ pour une cible de 117.73 $",b399d177-4721-45d9-8f10-5dd5bfc29386,non
+2026-12-11 14:30 UTC,vente,AAPL,10.74,341.175,"coupe-circuit, compte à -42.8 %",4de60241-bbc8-42c1-b453-1bd71095931f,non
+2026-12-11 14:30 UTC,vente,ABBV,117.68,292.53,"coupe-circuit, compte à -42.8 %",865f4609-b90b-40a6-baa7-97dac5e5a9d3,non
+2026-12-11 14:30 UTC,vente,CSCO,10.62,115.58,"coupe-circuit, compte à -42.8 %",b334aadb-d7c4-40a4-9091-9fc5760b6b07,non
