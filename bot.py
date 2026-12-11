@@ -40,6 +40,22 @@ def ensure_budget(state):
                      own=[], paused=False, test_start=journal.now())
 
 
+def apply_apports(state):
+    """Ajoute à la poche l'argent versé en cours de test (config.APPORTS_EUR), une seule fois.
+
+    Les lignes déjà achetées restent : pas de revente, donc pas de frais. Le plus haut du compte
+    monte du même montant, pour que l'apport ne fausse pas le coupe-circuit.
+    """
+    done = state.get("apports_eur", 0)
+    todo = round(getattr(config, "APPORTS_EUR", 0) - done, 2)
+    if todo > 0:
+        usd = round(todo * config.EURUSD, 4)
+        state["v_cash"] = round(state["v_cash"] + usd, 4)
+        state["peak_equity"] = round(state.get("peak_equity", 0) + usd, 4)
+        state["apports_eur"] = round(done + todo, 2)
+        journal.trade("apport", "CASH", usd, 1, f"apport de {todo:.2f} € dans la poche de test", "apport", False)
+
+
 def own_positions(broker, state):
     """Seules les lignes achetées depuis le début du test comptent. Les autres sont l'ancien portefeuille."""
     own = set(state.get("own", []))
@@ -51,7 +67,8 @@ def account(broker, state):
     """Compte du test : cash virtuel + valeur des lignes du test, en $ et en €."""
     mine, _ = own_positions(broker, state)
     eq = state["v_cash"] + sum(p["market_value"] for p in mine)
-    return dict(equity=eq, cash=state["v_cash"], budget_eur=config.BUDGET_EUR, eurusd=config.EURUSD,
+    return dict(equity=eq, cash=state["v_cash"], budget_eur=round(config.BUDGET_EUR + state.get("apports_eur", 0), 2),
+                apports_eur=state.get("apports_eur", 0), eurusd=config.EURUSD,
                 equity_eur=round(eq / config.EURUSD, 2), cash_eur=round(state["v_cash"] / config.EURUSD, 2),
                 start=state.get("test_start"))
 
@@ -90,6 +107,7 @@ def clear_legacy(broker, state, dry):
 def run_check(broker, state, dry=False):
     """Agent de risque : coupe-circuit sur le compte, stop-loss sur chaque ligne."""
     ensure_budget(state)
+    apply_apports(state)
     acc = account(broker, state)
     positions, _ = own_positions(broker, state)
     dd, level = risk.update_drawdown(state, acc["equity"])
