@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-11 10:44 UTC",
- "equity": 523.488222,
+ "updated": "2026-12-11 10:54 UTC",
+ "equity": 523.552619,
  "cash": 436.69,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 480.71,
+ "equity_eur": 480.76,
  "cash_eur": 401.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -12,46 +12,46 @@
   {
    "symbol": "AAPL",
    "qty": 0.031473974,
-   "market_value": 10.739864,
+   "market_value": 10.757804,
    "avg_entry": 350.766,
-   "price": 341.23,
-   "unrealized_plpc": -0.02719,
+   "price": 341.8,
+   "unrealized_plpc": -0.02556,
    "is_crypto": false
   },
   {
    "symbol": "ABBV",
    "qty": 0.03802648,
-   "market_value": 11.217812,
+   "market_value": 11.191954,
    "avg_entry": 290.324,
-   "price": 295.0,
-   "unrealized_plpc": 0.01611,
+   "price": 294.32,
+   "unrealized_plpc": 0.01376,
    "is_crypto": false
   },
   {
    "symbol": "CSCO",
    "qty": 0.091892791,
-   "market_value": 10.623726,
+   "market_value": 10.635672,
    "avg_entry": 120.14,
-   "price": 115.61,
-   "unrealized_plpc": -0.03771,
+   "price": 115.74,
+   "unrealized_plpc": -0.03662,
    "is_crypto": false
   },
   {
    "symbol": "DIS",
    "qty": 0.083084981,
-   "market_value": 10.993805,
+   "market_value": 10.992974,
    "avg_entry": 132.876,
-   "price": 132.32,
-   "unrealized_plpc": -0.00418,
+   "price": 132.31,
+   "unrealized_plpc": -0.00426,
    "is_crypto": false
   },
   {
    "symbol": "KO",
    "qty": 0.115413565,
-   "market_value": 10.980447,
+   "market_value": 10.982755,
    "avg_entry": 95.656,
-   "price": 95.14,
-   "unrealized_plpc": -0.00539,
+   "price": 95.16,
+   "unrealized_plpc": -0.00519,
    "is_crypto": false
   },
   {
@@ -66,19 +66,19 @@
   {
    "symbol": "PLTR",
    "qty": 0.058127902,
-   "market_value": 10.429308,
+   "market_value": 10.456628,
    "avg_entry": 189.926,
-   "price": 179.42,
-   "unrealized_plpc": -0.05532,
+   "price": 179.89,
+   "unrealized_plpc": -0.05284,
    "is_crypto": false
   },
   {
    "symbol": "V",
    "qty": 0.025257493,
-   "market_value": 10.82915,
+   "market_value": 10.860722,
    "avg_entry": 437.098,
-   "price": 428.75,
-   "unrealized_plpc": -0.0191,
+   "price": 430.0,
+   "unrealized_plpc": -0.01624,
    "is_crypto": false
   }
  ],
