@@ -100,7 +100,13 @@ def plan_orders(signals: list[Signal], held: dict[str, float], equity: float,
     slots = config.MAX_POSITIONS - len([s for s in held if s not in selling])
     for sym, w in targets.items():
         if sym in held and sym not in selling:
-            continue  # déjà détenu : pas de rééquilibrage, moins de frais
+            # déjà détenu : pas de rééquilibrage fin (frais). Renfort une seule fois si la ligne
+            # pèse moins de la moitié de sa cible, par exemple après un apport d'argent.
+            want = min(w * equity, config.MAX_ORDER_USD)
+            if held[sym] < 0.5 * w * equity and want - held[sym] >= config.MIN_ORDER_USD:
+                orders.append(dict(side="buy", symbol=sym, notional=round(want - held[sym], 2),
+                                   reason=f"renfort, ligne à {held[sym]:.2f} $ pour une cible de {want:.2f} $"))
+            continue
         if slots <= 0:
             break  # plus de place : on ne dépasse jamais MAX_POSITIONS lignes, même avec d'anciennes lignes en trop
         slots -= 1
