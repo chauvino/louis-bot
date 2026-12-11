@@ -48,8 +48,8 @@ FEE_USD = round(FEE_EUR * EURUSD, 2)
 # ---------- Stratégie (identique à la Rotation 100 du Desk) ----------
 SMA_FAST = 50            # moyenne courte, en jours de bourse
 SMA_SLOW = 200           # moyenne longue
-MAX_POSITIONS = 8        # nombre maximum de lignes
-MAX_WEIGHT = 0.15        # 15 % maximum par ligne
+MAX_POSITIONS = 4        # nombre maximum de lignes (4 depuis le 11 déc. : moitié moins d'ordres, plus d'argent par ligne)
+MAX_WEIGHT = 0.25        # 25 % maximum par ligne
 CRYPTO_MAX_TOTAL = 0.05  # 5 % maximum en crypto, toutes lignes confondues
 CASH_RESERVE = 0.10      # 10 % gardés en cash, pour payer les frais
 RANK_BUFFER = 5          # une ligne n'est vendue que si elle sort du top N + 5
