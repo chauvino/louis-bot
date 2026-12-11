@@ -97,9 +97,13 @@ def plan_orders(signals: list[Signal], held: dict[str, float], equity: float,
     if paused:
         return orders
     selling = {o["symbol"] for o in orders}
+    slots = config.MAX_POSITIONS - len([s for s in held if s not in selling])
     for sym, w in targets.items():
         if sym in held and sym not in selling:
             continue  # déjà détenu : pas de rééquilibrage, moins de frais
+        if slots <= 0:
+            break  # plus de place : on ne dépasse jamais MAX_POSITIONS lignes, même avec d'anciennes lignes en trop
+        slots -= 1
         if not by_sym[sym].enter:
             continue  # en tendance mais trop près de sa moyenne : on attend la confirmation
         amount = min(w * equity, config.MAX_ORDER_USD)
