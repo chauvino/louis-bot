@@ -93,3 +93,4 @@ date,sens,symbole,montant_usd,prix_estime,raison,id_ordre,simulation_a_blanc
 2026-12-10 14:38 UTC,achat,KO,11.05,95.655,"en tendance, rang 6, score 11.5",5ba58369-acc7-490f-a2bc-37e8e7d75d0f,non
 2026-12-10 14:38 UTC,achat,CSCO,11.05,120.07,"en tendance, rang 7, score 8.2",3e49bbab-f763-462a-85ef-1514de0173fb,non
 2026-12-10 14:38 UTC,achat,LMT,11.05,619.585,"en tendance, rang 8, score 5.9",c613605f-efac-4e86-82e7-e565732e2ae8,non
+2026-12-11 10:14 UTC,apport,CASH,435.6,1,apport de 400.00 € dans la poche de test,apport,non

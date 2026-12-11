@@ -1,11 +1,11 @@
 {
- "peak_equity": 98.21,
+ "peak_equity": 533.81,
  "paused": false,
- "last_drawdown": -0.1057,
+ "last_drawdown": -0.0193,
  "risk_level": "ok",
- "last_cycle": "2026-12-11 10:11 UTC",
+ "last_cycle": "2026-12-11 10:24 UTC",
  "budget_eur": 90.18,
- "v_cash": 1.09,
+ "v_cash": 436.69,
  "own": [
   "V",
   "PLTR",
@@ -17,5 +17,6 @@
   "LMT"
  ],
  "test_start": "2026-12-10 10:33 UTC",
- "fees_usd": 8.72
+ "fees_usd": 8.72,
+ "apports_eur": 400.0
 }
