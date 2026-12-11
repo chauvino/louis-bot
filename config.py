@@ -36,13 +36,16 @@ if QUALITY:
     ETF, STOCKS, CRYPTO = [], list(QUALITY), []
 
 # ---------- Budget du test ----------
-# Règle de Dodo : capital réel 500 €, dont 400 € au chaud. Une seule poche de test, partie de 100 €
+# Règle de Dodo : capital 500 €. Une seule poche de test, partie de 100 €
 # le 8 déc. 2026, qui réutilise ce qu'elle gagne ou perd. Le 10 déc. à 11h30, la poche vaut 90,18 €
 # et passe sous la garde du bot. Le compte Alpaca Paper contient plus : le bot n'utilise que la poche.
 BUDGET_EUR = 90.18
 FEE_EUR = 1.0                       # 1 € par ordre, comme chez Trade Republic
 EURUSD = 1.089                      # taux figé au lancement du test, pour convertir en €
 BUDGET_USD = round(BUDGET_EUR * EURUSD, 2)
+# Apports en cours de test, ajoutés une seule fois au cash de la poche, sans revendre les lignes.
+# 11 déc. 2026 : Dodo passe le test de 100 € à 500 €, les 400 € gardés au chaud entrent dans la poche.
+APPORTS_EUR = 400.0
 FEE_USD = round(FEE_EUR * EURUSD, 2)
 
 # ---------- Stratégie (identique à la Rotation 100 du Desk) ----------
@@ -68,7 +71,7 @@ HISTORY_REFRESH_SECONDS = 6 * 3600  # rechargement de l'historique quotidien : t
 STOP_LOSS = -0.15        # vente d'une ligne à -15 % sous son prix moyen d'achat
 DRAWDOWN_PAUSE = -0.12   # à -12 % sous le plus haut du compte : plus aucun achat
 DRAWDOWN_EXIT = -0.25    # à -25 % : tout est vendu et le bot se met en pause
-MAX_ORDER_USD = 50       # garde-fou : aucun ordre au-dessus de ce montant
+MAX_ORDER_USD = 150      # garde-fou : aucun ordre au-dessus de ce montant
 
 # ---------- Fichiers ----------
 JOURNAL_DIR = "journal"
