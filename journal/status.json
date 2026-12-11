@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11 07:52 UTC",
- "equity": 87.723483,
+ "updated": "2026-12-11 08:03 UTC",
+ "equity": 87.714361,
  "cash": 1.09,
  "budget_eur": 90.18,
  "eurusd": 1.089,
@@ -12,10 +12,10 @@
   {
    "symbol": "AAPL",
    "qty": 0.031473974,
-   "market_value": 10.731681,
+   "market_value": 10.723498,
    "avg_entry": 350.766,
-   "price": 340.97,
-   "unrealized_plpc": -0.02793,
+   "price": 340.71,
+   "unrealized_plpc": -0.02867,
    "is_crypto": false
   },
   {
@@ -30,10 +30,10 @@
   {
    "symbol": "CSCO",
    "qty": 0.091892791,
-   "market_value": 10.555725,
+   "market_value": 10.550211,
    "avg_entry": 120.14,
-   "price": 114.87,
-   "unrealized_plpc": -0.04387,
+   "price": 114.81,
+   "unrealized_plpc": -0.04436,
    "is_crypto": false
   },
   {
@@ -48,10 +48,10 @@
   {
    "symbol": "KO",
    "qty": 0.115413565,
-   "market_value": 11.020841,
+   "market_value": 11.031229,
    "avg_entry": 95.656,
-   "price": 95.49,
-   "unrealized_plpc": -0.00174,
+   "price": 95.58,
+   "unrealized_plpc": -0.00079,
    "is_crypto": false
   },
   {
@@ -66,10 +66,10 @@
   {
    "symbol": "PLTR",
    "qty": 0.058127902,
-   "market_value": 10.272944,
+   "market_value": 10.267131,
    "avg_entry": 189.926,
-   "price": 176.73,
-   "unrealized_plpc": -0.06948,
+   "price": 176.63,
+   "unrealized_plpc": -0.07001,
    "is_crypto": false
   },
   {
