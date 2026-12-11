@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11 01:01 UTC",
- "equity": 87.849884,
+ "updated": "2026-12-11 01:11 UTC",
+ "equity": 87.84484800000001,
  "cash": 1.09,
  "budget_eur": 90.18,
  "eurusd": 1.089,
@@ -12,10 +12,10 @@
   {
    "symbol": "AAPL",
    "qty": 0.031473974,
-   "market_value": 10.735143,
+   "market_value": 10.730107,
    "avg_entry": 350.766,
-   "price": 341.08,
-   "unrealized_plpc": -0.02761,
+   "price": 340.92,
+   "unrealized_plpc": -0.02807,
    "is_crypto": false
   },
   {
