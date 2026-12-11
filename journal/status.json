@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-11 05:11 UTC",
- "equity": 87.59885,
+ "updated": "2026-12-11 05:21 UTC",
+ "equity": 87.614327,
  "cash": 1.09,
  "budget_eur": 90.18,
  "eurusd": 1.089,
- "equity_eur": 80.44,
+ "equity_eur": 80.45,
  "cash_eur": 1.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -12,10 +12,10 @@
   {
    "symbol": "AAPL",
    "qty": 0.031473974,
-   "market_value": 10.740808,
+   "market_value": 10.741753,
    "avg_entry": 350.766,
-   "price": 341.26,
-   "unrealized_plpc": -0.0271,
+   "price": 341.29,
+   "unrealized_plpc": -0.02702,
    "is_crypto": false
   },
   {
@@ -66,10 +66,10 @@
   {
    "symbol": "PLTR",
    "qty": 0.058127902,
-   "market_value": 10.307821,
+   "market_value": 10.322353,
    "avg_entry": 189.926,
-   "price": 177.33,
-   "unrealized_plpc": -0.06632,
+   "price": 177.58,
+   "unrealized_plpc": -0.065,
    "is_crypto": false
   },
   {
