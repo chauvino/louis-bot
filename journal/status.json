@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-14 03:13 UTC",
- "equity": 517.360107,
+ "updated": "2026-12-14 03:23 UTC",
+ "equity": 517.368186,
  "cash": 140.4815,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 475.08,
+ "equity_eur": 475.09,
  "cash_eur": 129.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -21,10 +21,10 @@
   {
    "symbol": "KO",
    "qty": 0.115413565,
-   "market_value": 10.901965,
+   "market_value": 10.910044,
    "avg_entry": 95.656,
-   "price": 94.46,
-   "unrealized_plpc": -0.0125,
+   "price": 94.53,
+   "unrealized_plpc": -0.01177,
    "is_crypto": false
   },
   {
