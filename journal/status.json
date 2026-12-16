@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-16 05:37 UTC",
- "equity": 509.855017,
+ "updated": "2026-12-16 05:47 UTC",
+ "equity": 509.78263200000004,
  "cash": 140.4815,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 468.19,
+ "equity_eur": 468.12,
  "cash_eur": 129.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -12,10 +12,10 @@
   {
    "symbol": "DIS",
    "qty": 0.885657183,
-   "market_value": 113.806948,
+   "market_value": 113.833695,
    "avg_entry": 132.95212,
-   "price": 128.5,
-   "unrealized_plpc": -0.03349,
+   "price": 128.5302,
+   "unrealized_plpc": -0.03326,
    "is_crypto": false
   },
   {
@@ -39,10 +39,10 @@
   {
    "symbol": "PLTR",
    "qty": 0.660874395,
-   "market_value": 119.17548,
+   "market_value": 119.076348,
    "avg_entry": 179.156585,
-   "price": 180.33,
-   "unrealized_plpc": 0.00655,
+   "price": 180.18,
+   "unrealized_plpc": 0.00571,
    "is_crypto": false
   },
   {
