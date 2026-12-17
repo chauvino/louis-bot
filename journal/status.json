@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-17 13:40 UTC",
- "equity": 511.349371,
+ "updated": "2026-12-17 13:45 UTC",
+ "equity": 511.216457,
  "cash": 140.4815,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 469.56,
+ "equity_eur": 469.44,
  "cash_eur": 129.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -12,37 +12,37 @@
   {
    "symbol": "DIS",
    "qty": 0.885657183,
-   "market_value": 111.238542,
+   "market_value": 111.175661,
    "avg_entry": 132.95212,
-   "price": 125.6,
-   "unrealized_plpc": -0.0553,
+   "price": 125.529,
+   "unrealized_plpc": -0.05583,
    "is_crypto": false
   },
   {
    "symbol": "KO",
    "qty": 0.115413565,
-   "market_value": 10.675755,
+   "market_value": 10.678063,
    "avg_entry": 95.656,
-   "price": 92.5,
-   "unrealized_plpc": -0.03299,
+   "price": 92.52,
+   "unrealized_plpc": -0.03278,
    "is_crypto": false
   },
   {
    "symbol": "LMT",
    "qty": 0.017787745,
-   "market_value": 10.287542,
+   "market_value": 10.264635,
    "avg_entry": 620.652,
-   "price": 578.35,
-   "unrealized_plpc": -0.06816,
+   "price": 577.0622,
+   "unrealized_plpc": -0.07023,
    "is_crypto": false
   },
   {
    "symbol": "PLTR",
    "qty": 0.660874395,
-   "market_value": 123.38525,
+   "market_value": 123.335816,
    "avg_entry": 179.156585,
-   "price": 186.7,
-   "unrealized_plpc": 0.04211,
+   "price": 186.6252,
+   "unrealized_plpc": 0.04169,
    "is_crypto": false
   },
   {
