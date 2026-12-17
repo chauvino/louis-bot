@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-17 23:23 UTC",
- "equity": 518.806512,
+ "updated": "2026-12-17 23:33 UTC",
+ "equity": 518.329005,
  "cash": 140.4815,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 476.41,
+ "equity_eur": 475.97,
  "cash_eur": 129.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -12,19 +12,19 @@
   {
    "symbol": "DIS",
    "qty": 0.885657183,
-   "market_value": 112.035634,
+   "market_value": 111.920498,
    "avg_entry": 132.95212,
-   "price": 126.5,
-   "unrealized_plpc": -0.04853,
+   "price": 126.37,
+   "unrealized_plpc": -0.04951,
    "is_crypto": false
   },
   {
    "symbol": "KO",
    "qty": 0.115413565,
-   "market_value": 10.771548,
+   "market_value": 10.784244,
    "avg_entry": 95.656,
-   "price": 93.33,
-   "unrealized_plpc": -0.02432,
+   "price": 93.44,
+   "unrealized_plpc": -0.02317,
    "is_crypto": false
   },
   {
@@ -48,10 +48,10 @@
   {
    "symbol": "V",
    "qty": 0.275784746,
-   "market_value": 117.208517,
+   "market_value": 116.83345,
    "avg_entry": 427.688628,
-   "price": 425.0,
-   "unrealized_plpc": -0.00629,
+   "price": 423.64,
+   "unrealized_plpc": -0.00947,
    "is_crypto": false
   }
  ],
