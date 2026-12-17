@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-17 08:49 UTC",
- "equity": 512.021097,
+ "updated": "2026-12-17 08:59 UTC",
+ "equity": 511.83328600000004,
  "cash": 140.4815,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 470.18,
+ "equity_eur": 470.0,
  "cash_eur": 129.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -30,10 +30,10 @@
   {
    "symbol": "LMT",
    "qty": 0.017787745,
-   "market_value": 10.263529,
+   "market_value": 10.299104,
    "avg_entry": 620.652,
-   "price": 577.0,
-   "unrealized_plpc": -0.07033,
+   "price": 579.0,
+   "unrealized_plpc": -0.06711,
    "is_crypto": false
   },
   {
@@ -48,10 +48,10 @@
   {
    "symbol": "V",
    "qty": 0.275784746,
-   "market_value": 115.96197,
+   "market_value": 115.738584,
    "avg_entry": 427.688628,
-   "price": 420.48,
-   "unrealized_plpc": -0.01685,
+   "price": 419.67,
+   "unrealized_plpc": -0.01875,
    "is_crypto": false
   }
  ],
