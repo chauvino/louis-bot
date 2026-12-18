@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-18 06:03 UTC",
- "equity": 517.906848,
+ "updated": "2026-12-18 06:14 UTC",
+ "equity": 517.863294,
  "cash": 140.4815,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 475.58,
+ "equity_eur": 475.54,
  "cash_eur": 129.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -21,10 +21,10 @@
   {
    "symbol": "KO",
    "qty": 0.115413565,
-   "market_value": 10.824638,
+   "market_value": 10.833871,
    "avg_entry": 95.656,
-   "price": 93.79,
-   "unrealized_plpc": -0.01951,
+   "price": 93.87,
+   "unrealized_plpc": -0.01867,
    "is_crypto": false
   },
   {
@@ -39,19 +39,19 @@
   {
    "symbol": "PLTR",
    "qty": 0.660874395,
-   "market_value": 127.443018,
+   "market_value": 127.368141,
    "avg_entry": 179.156585,
-   "price": 192.84,
-   "unrealized_plpc": 0.07638,
+   "price": 192.7267,
+   "unrealized_plpc": 0.07574,
    "is_crypto": false
   },
   {
    "symbol": "V",
    "qty": 0.275784746,
-   "market_value": 116.910642,
+   "market_value": 116.932732,
    "avg_entry": 427.688628,
-   "price": 423.9199,
-   "unrealized_plpc": -0.00881,
+   "price": 424.0,
+   "unrealized_plpc": -0.00862,
    "is_crypto": false
   }
  ],
