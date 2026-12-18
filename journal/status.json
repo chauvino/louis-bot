@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-18 05:53 UTC",
- "equity": 517.928938,
+ "updated": "2026-12-18 06:03 UTC",
+ "equity": 517.906848,
  "cash": 140.4815,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 475.6,
+ "equity_eur": 475.58,
  "cash_eur": 129.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -48,10 +48,10 @@
   {
    "symbol": "V",
    "qty": 0.275784746,
-   "market_value": 116.932732,
+   "market_value": 116.910642,
    "avg_entry": 427.688628,
-   "price": 424.0,
-   "unrealized_plpc": -0.00862,
+   "price": 423.9199,
+   "unrealized_plpc": -0.00881,
    "is_crypto": false
   }
  ],
