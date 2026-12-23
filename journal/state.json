@@ -1,9 +1,9 @@
 {
- "peak_equity": 536.9604380000001,
+ "peak_equity": 537.029435,
  "paused": false,
- "last_drawdown": -0.0007,
+ "last_drawdown": -0.0011,
  "risk_level": "ok",
- "last_cycle": "2026-12-23 13:25 UTC",
+ "last_cycle": "2026-12-23 13:35 UTC",
  "budget_eur": 90.18,
  "v_cash": 140.4815,
  "own": [
