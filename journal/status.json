@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-28 13:58 UTC",
- "equity": 542.651172,
+ "updated": "2026-12-28 14:08 UTC",
+ "equity": 542.621876,
  "cash": 140.4815,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 498.3,
+ "equity_eur": 498.28,
  "cash_eur": 129.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -30,28 +30,28 @@
   {
    "symbol": "LMT",
    "qty": 0.017787745,
-   "market_value": 11.211971,
+   "market_value": 11.202722,
    "avg_entry": 620.652,
-   "price": 630.32,
-   "unrealized_plpc": 0.01558,
+   "price": 629.8,
+   "unrealized_plpc": 0.01474,
    "is_crypto": false
   },
   {
    "symbol": "PLTR",
    "qty": 0.660874395,
-   "market_value": 136.432761,
+   "market_value": 136.470629,
    "avg_entry": 179.156585,
-   "price": 206.4428,
-   "unrealized_plpc": 0.1523,
+   "price": 206.5001,
+   "unrealized_plpc": 0.15262,
    "is_crypto": false
   },
   {
    "symbol": "V",
    "qty": 0.275784746,
-   "market_value": 123.30336,
+   "market_value": 123.245445,
    "avg_entry": 427.688628,
-   "price": 447.1,
-   "unrealized_plpc": 0.04539,
+   "price": 446.89,
+   "unrealized_plpc": 0.0449,
    "is_crypto": false
   }
  ],
