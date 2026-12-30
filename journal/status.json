@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-30 22:25 UTC",
- "equity": 545.020395,
+ "updated": "2026-12-30 22:35 UTC",
+ "equity": 544.912454,
  "cash": 140.4815,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 500.48,
+ "equity_eur": 500.38,
  "cash_eur": 129.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -39,19 +39,19 @@
   {
    "symbol": "PLTR",
    "qty": 0.660874395,
-   "market_value": 140.878595,
+   "market_value": 140.866765,
    "avg_entry": 179.156585,
-   "price": 213.17,
-   "unrealized_plpc": 0.18985,
+   "price": 213.1521,
+   "unrealized_plpc": 0.18975,
    "is_crypto": false
   },
   {
    "symbol": "V",
    "qty": 0.275784746,
-   "market_value": 122.310121,
+   "market_value": 122.21401,
    "avg_entry": 427.688628,
-   "price": 443.4985,
-   "unrealized_plpc": 0.03697,
+   "price": 443.15,
+   "unrealized_plpc": 0.03615,
    "is_crypto": false
   }
  ],
