@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31 21:58 UTC",
- "equity": 538.238023,
+ "updated": "2026-12-31 22:08 UTC",
+ "equity": 538.326437,
  "cash": 140.4815,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 494.25,
+ "equity_eur": 494.33,
  "cash_eur": 129.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -12,10 +12,10 @@
   {
    "symbol": "DIS",
    "qty": 0.885657183,
-   "market_value": 117.615274,
+   "market_value": 117.70384,
    "avg_entry": 132.95212,
-   "price": 132.8,
-   "unrealized_plpc": -0.00114,
+   "price": 132.9,
+   "unrealized_plpc": -0.00039,
    "is_crypto": false
   },
   {
@@ -30,10 +30,10 @@
   {
    "symbol": "LMT",
    "qty": 0.017787745,
-   "market_value": 11.171389,
+   "market_value": 11.171237,
    "avg_entry": 620.652,
-   "price": 628.0385,
-   "unrealized_plpc": 0.0119,
+   "price": 628.03,
+   "unrealized_plpc": 0.01189,
    "is_crypto": false
   },
   {
