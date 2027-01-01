@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01 00:16 UTC",
- "equity": 537.977494,
+ "updated": "2027-01-01 00:26 UTC",
+ "equity": 537.889017,
  "cash": 140.4815,
  "budget_eur": 490.18,
  "eurusd": 1.089,
- "equity_eur": 494.01,
+ "equity_eur": 493.93,
  "cash_eur": 129.0,
  "test_start": "2026-12-10 10:33 UTC",
  "paused": false,
@@ -12,10 +12,10 @@
   {
    "symbol": "DIS",
    "qty": 0.885657183,
-   "market_value": 117.792317,
+   "market_value": 117.70384,
    "avg_entry": 132.95212,
-   "price": 132.9999,
-   "unrealized_plpc": 0.00036,
+   "price": 132.9,
+   "unrealized_plpc": -0.00039,
    "is_crypto": false
   },
   {
